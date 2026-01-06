@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Atelier Majelan — Flashcards</title>
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- CSV parser (optionnel, pour importer facilement des CSV) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img class="brand__logo" src="atelier_majelan_1280x720.png" alt="Logo Atelier Majelan" />
+      <div class="brand__text">
+        <div class="brand__title">Flashcards Atelier Majelan</div>
+        <div class="brand__subtitle">Apprendre • Jouer • Progresser</div>
+      </div>
+    </div>
+
+    <div class="topbar__right">
+      <button id="btnTheme" class="btn btn--ghost" type="button" title="Mode sombre / clair">Thème</button>
+      <button id="btnReset" class="btn btn--ghost" type="button" title="Réinitialiser la progression">Reset</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <nav class="tabs" aria-label="Modes de jeu">
+        <button class="tab is-active" data-mode="learn" type="button">Apprendre</button>
+        <button class="tab" data-mode="quiz" type="button">Quiz (QCM)</button>
+        <button class="tab" data-mode="sprint" type="button">Sprint 60s</button>
+        <button class="tab" data-mode="import" type="button">Importer</button>
+      </nav>
+
+      <div class="hud">
+        <div class="hud__item">
+          <div class="hud__label">Score</div>
+          <div id="hudScore" class="hud__value">0</div>
+        </div>
+        <div class="hud__item">
+          <div class="hud__label">Série</div>
+          <div id="hudStreak" class="hud__value">0</div>
+        </div>
+        <div class="hud__item">
+          <div class="hud__label">Précision</div>
+          <div id="hudAcc" class="hud__value">—</div>
+        </div>
+        <div class="hud__item hud__item--right">
+          <div class="hud__label">Cartes</div>
+          <div id="hudCount" class="hud__value">0</div>
+        </div>
+      </div>
+
+      <!-- Zone principale (carte / quiz) -->
+      <section id="stage" class="stage" aria-live="polite">
+        <!-- injecté par JS -->
+      </section>
+
+      <!-- Import -->
+      <section id="importPane" class="import is-hidden">
+        <div class="import__row">
+          <label class="label" for="fileInput">Importer un fichier (.csv ou tableau Markdown)</label>
+          <input id="fileInput" type="file" accept=".csv,.txt" />
+          <p class="help">
+            Astuce : ton fichier actuel ressemble à un tableau “Markdown” (avec des <code>|</code>). Ça marche aussi.
+          </p>
+        </div>
+
+        <div class="import__row">
+          <label class="label" for="pasteInput">Ou coller du texte</label>
+          <textarea id="pasteInput" rows="8" placeholder="Colle ici ton CSV ou ton tableau Markdown…"></textarea>
+          <div class="import__actions">
+            <button id="btnLoadPaste" class="btn" type="button">Charger ce contenu</button>
+            <button id="btnRestoreDefault" class="btn btn--ghost" type="button">Revenir aux flashcards par défaut</button>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div class="footer__left">
+          <span class="pill">Leitner</span>
+          <span class="pill">LocalStorage</span>
+          <span class="pill">Mobile-friendly</span>
+        </div>
+        <div class="footer__right">
+          <a class="link" href="#" id="btnExportProgress">Exporter progression</a>
+          <span class="sep">•</span>
+          <a class="link" href="#" id="btnImportProgress">Importer progression</a>
+          <input id="progressFile" type="file" accept=".json" hidden />
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
